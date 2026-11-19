@@ -1,0 +1,25 @@
+# PDF extraction
+pymupdf
+
+# Data processing
+pandas
+numpy
+
+# Text embeddings
+sentence-transformers
+
+# Vector search
+faiss-cpu
+
+# LLM and environment configuration
+openai
+python-dotenv
+
+# User interface
+streamlit
+
+# Evaluation
+scikit-learn
+
+# Testing
+pytest
