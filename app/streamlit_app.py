@@ -370,6 +370,86 @@ def render_results(result):
     )
 
 
+def render_evaluation_dashboard():
+    """Display the project's retrieval and answer evaluation results."""
+
+    with st.expander("Evaluation Dashboard", expanded=False):
+        st.write(
+            "Experimental results from evaluating retrieval methods, "
+            "chunking strategies, and answer generation."
+        )
+
+        # Overall retrieval experiment metrics.
+        col1, col2, col3 = st.columns(3)
+        col1.metric("Evaluation Questions", "40")
+        col2.metric("Research Papers", "10")
+        col3.metric("Retrieval Configurations", "6")
+
+        figures_dir = ROOT / "docs" / "results" / "figures"
+
+        st.subheader("Retrieval Performance")
+
+        chart_choice = st.radio(
+            "Choose an evaluation graph",
+            ["MRR Comparison", "Recall Comparison", "Chunking Comparison"],
+            horizontal=True,
+        )
+
+        if chart_choice == "MRR Comparison":
+            st.write(
+                "Mean Reciprocal Rank measures how highly the first "
+                "relevant result appears in the retrieved passages."
+            )
+            image_path = figures_dir / "mrr_comparison.png"
+
+        elif chart_choice == "Recall Comparison":
+            st.write(
+                "Recall measures how many relevant pages are retrieved "
+                "within the top results."
+            )
+            image_path = figures_dir / "recall_comparison.png"
+
+        else:
+            st.write(
+                "This comparison shows the effect of fixed-size and "
+                "section-based chunking on retrieval performance."
+            )
+            image_path = figures_dir / "chunking_comparison.png"
+
+        if image_path.exists():
+            st.image(str(image_path), width="stretch")
+        else:
+            st.warning("The selected evaluation graph was not found.")
+
+        st.subheader("Best Retrieval Configuration")
+
+        col1, col2 = st.columns(2)
+        col1.metric("Highest MRR", "0.808")
+        col2.metric("Highest Recall@5", "0.975")
+
+        st.success(
+            "Section-based keyword retrieval achieved the highest MRR "
+            "of 0.808. Section-based keyword and hybrid retrieval tied "
+            "for the highest Recall@5 of 0.975."
+        )
+
+        with st.expander("Answer Generation Pilot Results"):
+            st.write(
+                "A three-question pilot was conducted using Ollama "
+                "with the qwen2.5:3b model."
+            )
+
+            col1, col2, col3 = st.columns(3)
+            col1.metric("Questions Completed", "3")
+            col2.metric("Answer F1", "0.132")
+            col3.metric("Supported Sentence Rate", "100%")
+
+            st.caption(
+                "This was a small pilot, not a full comparison of "
+                "OpenAI, Ollama, and Offline Preview."
+            )
+
+
 def main():
     """Render the research assistant interface."""
 
@@ -437,6 +517,7 @@ def main():
                 ):
                     st.session_state["current"] = item
                     st.rerun()
+    render_evaluation_dashboard()
 
 
 if __name__ == "__main__":
