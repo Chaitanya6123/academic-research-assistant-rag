@@ -202,89 +202,62 @@ academic-research-assistant-rag/
 
 
 
-\## 8. Installation and Setup
+## 8. Installation and Setup
 
+### Prerequisites
 
+- Python 3.12.10 (recommended and tested)
+- Git
+- An LLM API key for answer generation
 
-\### Prerequisites
-
-
-
-\- Python 3.10 or newer
-
-\- Git
-
-\- An LLM API key for answer generation
-
-
-
-\### Clone the Repository
-
-
+### Clone the Repository
 
 ```bash
-
 git clone https://github.com/Chaitanya6123/academic-research-assistant-rag.git
-
 cd academic-research-assistant-rag
-
 ```
 
+### Create a Virtual Environment
 
-
-\### Create a Virtual Environment
-
-
-
-```bash
-
-python -m venv .venv
-
-```
-
-
-
-Activate it on Windows:
-
-
+On Windows:
 
 ```powershell
-
-.venv\\Scripts\\Activate.ps1
-
+py -3.12 -m venv .venv
 ```
 
+Activate the environment:
 
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-\### Install Dependencies
+If PowerShell blocks script execution, run:
 
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
 
+Then activate the environment again.
+
+### Install Dependencies
+
+Upgrade pip:
 
 ```bash
-
-pip install -r requirements.txt
-
+python -m pip install --upgrade pip
 ```
 
+Install project dependencies:
 
+```bash
+python -m pip install -r requirements.txt
+```
 
-\### Configure Environment Variables
+### Environment Configuration
 
+Create a `.env` file in the project root using `.env.example` as a template.
 
-
-Copy `.env.example` to `.env` and add the required API configuration.
-
-
-
-Never commit `.env` or expose API keys publicly.
-
-
-
-\### Run the Application
-
-
-
-The application instructions will be updated after the Streamlit interface is implemented.
+Add your own API key and configuration values. Never commit your actual API key or `.env` file to GitHub.
 
 
 

@@ -1,0 +1,642 @@
+[
+  {
+    "question_id": "ARES-Q01",
+    "question": "What three dimensions does ARES evaluate in a RAG system?",
+    "reference_answer": "ARES evaluates context relevance, answer faithfulness, and answer relevance.",
+    "source": "ares_evaluation.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "ARES evaluates RAG systems along the dimensions of context relevance, answer faithfulness, and answer relevance."
+      }
+    ],
+    "topic": "evaluation"
+  },
+  {
+    "question_id": "ARES-Q02",
+    "question": "How does ARES create its evaluation judges?",
+    "reference_answer": "ARES creates synthetic training data and uses it to fine-tune lightweight language-model judges for assessing individual RAG components.",
+    "source": "ares_evaluation.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "By creating its own synthetic training data, ARES finetunes lightweight LM judges to assess the quality of individual RAG components."
+      }
+    ],
+    "topic": "evaluation"
+  },
+  {
+    "question_id": "ARES-Q03",
+    "question": "Why does ARES use human-annotated data during evaluation?",
+    "reference_answer": "ARES uses a small set of human-annotated data points for prediction-powered inference to mitigate potential prediction errors made by its judges.",
+    "source": "ares_evaluation.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "To mitigate potential prediction errors, ARES utilizes a small set of human-annotated datapoints for prediction-powered inference (PPI)."
+      }
+    ],
+    "topic": "evaluation"
+  },
+  {
+    "question_id": "ARES-Q04",
+    "question": "Across how many knowledge-intensive tasks does the abstract report that ARES was evaluated?",
+    "reference_answer": "The abstract reports evaluation across eight knowledge-intensive tasks in KILT, SuperGLUE, and AIS.",
+    "source": "ares_evaluation.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "Across eight different knowledge-intensive tasks in KILT, SuperGLUE, and AIS, ARES accurately evaluates RAG systems."
+      }
+    ],
+    "topic": "evaluation"
+  },
+  {
+    "question_id": "BEIR-Q01",
+    "question": "What problem is the BEIR benchmark designed to address?",
+    "reference_answer": "BEIR is designed to provide a robust, heterogeneous benchmark for evaluating information-retrieval models, including their out-of-distribution generalization.",
+    "source": "beir_retrieval_benchmark.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "Existing neural information retrieval (IR) models have often been studied in homogeneous and narrow settings, which has considerably limited insights into their out-of-distribution (OOD) generalization capabilities."
+      }
+    ],
+    "topic": "retrieval benchmark"
+  },
+  {
+    "question_id": "BEIR-Q02",
+    "question": "How many datasets are included in BEIR according to the abstract?",
+    "reference_answer": "BEIR uses 18 publicly available datasets from diverse text-retrieval tasks and domains.",
+    "source": "beir_retrieval_benchmark.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "We leverage a careful selection of 18 publicly available datasets from diverse text retrieval tasks and domains."
+      }
+    ],
+    "topic": "retrieval benchmark"
+  },
+  {
+    "question_id": "BEIR-Q03",
+    "question": "Which retrieval approach does BEIR identify as a robust baseline?",
+    "reference_answer": "BEIR identifies BM25 as a robust baseline.",
+    "source": "beir_retrieval_benchmark.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "Our results show BM25 is a robust baseline."
+      }
+    ],
+    "topic": "retrieval benchmark"
+  },
+  {
+    "question_id": "BEIR-Q04",
+    "question": "What trade-off does BEIR report for reranking and late-interaction models?",
+    "reference_answer": "Reranking and late-interaction models achieve the best average zero-shot performance, but they do so at high computational cost.",
+    "source": "beir_retrieval_benchmark.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "Re-ranking and late-interaction based models on average achieve the best zero-shot performances, however, at high computational costs."
+      }
+    ],
+    "topic": "retrieval benchmark"
+  },
+  {
+    "question_id": "DPR-Q01",
+    "question": "What framework does Dense Passage Retrieval use to learn passage embeddings?",
+    "reference_answer": "It uses a simple dual-encoder framework to learn dense representations from a relatively small number of questions and passages.",
+    "source": "dense_passage_retrieval.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "Embeddings are learned from a small number of questions and passages by a simple dual-encoder framework."
+      }
+    ],
+    "topic": "dense retrieval"
+  },
+  {
+    "question_id": "DPR-Q02",
+    "question": "Which traditional sparse retrieval methods are named in the DPR abstract?",
+    "reference_answer": "The abstract names TF-IDF and BM25 as traditional sparse vector-space retrieval methods.",
+    "source": "dense_passage_retrieval.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "Traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method."
+      }
+    ],
+    "topic": "dense retrieval"
+  },
+  {
+    "question_id": "DPR-Q03",
+    "question": "By how much did DPR improve top-20 passage retrieval accuracy over the BM25 system?",
+    "reference_answer": "The paper reports an absolute improvement of 9% to 19% in top-20 passage retrieval accuracy over a strong Lucene-BM25 system.",
+    "source": "dense_passage_retrieval.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "Our dense retriever outperforms a strong Lucene-BM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy."
+      }
+    ],
+    "topic": "dense retrieval"
+  },
+  {
+    "question_id": "DPR-Q04",
+    "question": "What are the two stages in the simplified open-domain question-answering framework described in the introduction?",
+    "reference_answer": "First, a context retriever selects a small set of candidate passages. Second, a machine reader examines those passages and identifies the answer.",
+    "source": "dense_passage_retrieval.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "(1) a context retriever first selects a small subset of passages ... and then (2) a machine reader can thoroughly examine the retrieved contexts and identify the correct answer."
+      }
+    ],
+    "topic": "dense retrieval"
+  },
+  {
+    "question_id": "HyDE-Q01",
+    "question": "What does HyDE generate from a user query before performing dense retrieval?",
+    "reference_answer": "HyDE uses an instruction-following language model to generate a hypothetical document from the query.",
+    "source": "hyde_dense_retrieval.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "Given a query, HyDE first zero-shot instructs an instruction-following language model ... to generate a hypothetical document."
+      }
+    ],
+    "topic": "zero-shot retrieval"
+  },
+  {
+    "question_id": "HyDE-Q02",
+    "question": "Why can the hypothetical document generated by HyDE not be treated as factual evidence?",
+    "reference_answer": "The hypothetical document is unreal and may contain false details; it is used to guide retrieval rather than as factual corpus evidence.",
+    "source": "hyde_dense_retrieval.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "The document captures relevance patterns but is unreal and may contain false details."
+      }
+    ],
+    "topic": "zero-shot retrieval"
+  },
+  {
+    "question_id": "HyDE-Q03",
+    "question": "What encodes the hypothetical document into an embedding vector in HyDE?",
+    "reference_answer": "An unsupervised contrastively learned encoder, such as Contriever, encodes the hypothetical document into an embedding vector.",
+    "source": "hyde_dense_retrieval.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "An unsupervised contrastively learned encoder (e.g. Contriever) encodes the document into an embedding vector."
+      }
+    ],
+    "topic": "zero-shot retrieval"
+  },
+  {
+    "question_id": "HyDE-Q04",
+    "question": "How does HyDE connect its generated hypothetical document to real corpus content?",
+    "reference_answer": "The embedding identifies a neighborhood in the corpus embedding space, and similar real documents are retrieved by vector similarity; this grounds retrieval in the actual corpus.",
+    "source": "hyde_dense_retrieval.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "This vector identifies a neighborhood in the corpus embedding space, where similar real documents are retrieved based on vector similarity. This second step ground the generated document to the actual corpus."
+      }
+    ],
+    "topic": "zero-shot retrieval"
+  },
+  {
+    "question_id": "LIM-Q01",
+    "question": "What two tasks are used to study how language models use long contexts?",
+    "reference_answer": "The paper studies multi-document question answering and key-value retrieval.",
+    "source": "lost_in_the_middle.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "We analyze the performance of language models on two tasks ... multi-document question answering and key-value retrieval."
+      }
+    ],
+    "topic": "long-context behavior"
+  },
+  {
+    "question_id": "LIM-Q02",
+    "question": "Where does relevant information tend to be used most effectively in long input contexts?",
+    "reference_answer": "Performance is often highest when relevant information is at the beginning or end of the input context.",
+    "source": "lost_in_the_middle.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "Performance is often highest when relevant information occurs at the beginning or end of the input context."
+      }
+    ],
+    "topic": "long-context behavior"
+  },
+  {
+    "question_id": "LIM-Q03",
+    "question": "What happens when a model must use relevant information located in the middle of a long context?",
+    "reference_answer": "Performance significantly degrades when the model must access relevant information in the middle of a long context.",
+    "source": "lost_in_the_middle.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "Performance ... significantly degrades when models must access relevant information in the middle of long contexts."
+      }
+    ],
+    "topic": "long-context behavior"
+  },
+  {
+    "question_id": "LIM-Q04",
+    "question": "What shape does the paper use to describe performance as the answer passage moves through the context?",
+    "reference_answer": "The paper describes a U-shaped performance curve, with stronger performance near the beginning and end and weaker performance in the middle.",
+    "source": "lost_in_the_middle.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "Changing the location of relevant information ... results in a U-shaped performance curve."
+      }
+    ],
+    "topic": "long-context behavior"
+  },
+  {
+    "question_id": "RAG-Q01",
+    "question": "What two forms of memory are combined in the RAG model described by Lewis et al.?",
+    "reference_answer": "The model combines parametric memory from a pretrained sequence-to-sequence model with non-parametric memory represented by a dense vector index of Wikipedia.",
+    "source": "rag_foundation.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "The parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia."
+      }
+    ],
+    "topic": "RAG architecture"
+  },
+  {
+    "question_id": "RAG-Q02",
+    "question": "What component accesses the non-parametric memory in the original RAG formulation?",
+    "reference_answer": "A pretrained neural retriever accesses the dense vector index.",
+    "source": "rag_foundation.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "A dense vector index of Wikipedia, accessed with a pre-trained neural retriever."
+      }
+    ],
+    "topic": "RAG architecture"
+  },
+  {
+    "question_id": "RAG-Q03",
+    "question": "What are the two RAG formulations compared in the paper?",
+    "reference_answer": "One formulation conditions on the same retrieved passages throughout the generated sequence; the other can use different passages for different tokens.",
+    "source": "rag_foundation.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "We compare two RAG formulations, one which conditions on the same retrieved passages across the whole generated sequence, and another which can use different passages per token."
+      }
+    ],
+    "topic": "RAG architecture"
+  },
+  {
+    "question_id": "RAG-Q04",
+    "question": "What generation qualities did RAG models show compared with a parametric-only sequence-to-sequence baseline?",
+    "reference_answer": "The paper reports that RAG models generated more specific, diverse, and factual language.",
+    "source": "rag_foundation.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "For language generation tasks, we find that RAG models generate more specific, diverse and factual language than a state-of-the-art parametric-only seq2seq baseline."
+      }
+    ],
+    "topic": "RAG architecture"
+  },
+  {
+    "question_id": "RAGAS-Q01",
+    "question": "What kind of evaluation does Ragas provide for RAG pipelines?",
+    "reference_answer": "Ragas provides reference-free evaluation of retrieval-augmented generation pipelines.",
+    "source": "ragas_evaluation.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "We introduce Ragas ... a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines."
+      }
+    ],
+    "topic": "RAG evaluation"
+  },
+  {
+    "question_id": "RAGAS-Q02",
+    "question": "What are the two main modules that compose a RAG system, according to the Ragas abstract?",
+    "reference_answer": "A RAG system consists of a retrieval module and an LLM-based generation module.",
+    "source": "ragas_evaluation.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "RAG systems are composed of a retrieval and an LLM based generation module."
+      }
+    ],
+    "topic": "RAG evaluation"
+  },
+  {
+    "question_id": "RAGAS-Q03",
+    "question": "Which aspects of a RAG pipeline does Ragas say need to be evaluated?",
+    "reference_answer": "It identifies the relevance and focus of retrieved context passages, the faithfulness with which the LLM uses those passages, and the quality of the generated response.",
+    "source": "ragas_evaluation.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "The ability of the retrieval system to identify relevant and focused context passages, the ability of the LLM to exploit such passages in a faithful way, or the quality of the generation itself."
+      }
+    ],
+    "topic": "RAG evaluation"
+  },
+  {
+    "question_id": "RAGAS-Q04",
+    "question": "What annotation requirement does the Ragas framework aim to avoid?",
+    "reference_answer": "It aims to evaluate these dimensions without relying on ground-truth human annotations.",
+    "source": "ragas_evaluation.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "A suite of metrics which can be used to evaluate these different dimensions without having to rely on ground truth human annotations."
+      }
+    ],
+    "topic": "RAG evaluation"
+  },
+  {
+    "question_id": "REALM-Q01",
+    "question": "What does REALM add to language-model pretraining?",
+    "reference_answer": "REALM augments language-model pretraining with a latent knowledge retriever that retrieves and attends over documents from a large corpus.",
+    "source": "realm_retrieval.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "We augment language model pre-training with a latent knowledge retriever, which allows the model to retrieve and attend over documents from a large corpus such as Wikipedia."
+      }
+    ],
+    "topic": "retrieval-augmented pretraining"
+  },
+  {
+    "question_id": "REALM-Q02",
+    "question": "How does REALM train its retriever without supervised relevance labels?",
+    "reference_answer": "It uses masked language modeling as the learning signal and backpropagates through the retrieval step.",
+    "source": "realm_retrieval.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "We show how to pre-train such a knowledge retriever in an unsupervised manner, using masked language modeling as the learning signal and backpropagating through a retrieval step."
+      }
+    ],
+    "topic": "retrieval-augmented pretraining"
+  },
+  {
+    "question_id": "REALM-Q03",
+    "question": "At what stages does REALM use its document corpus?",
+    "reference_answer": "The retrieved document corpus is used during pretraining, fine-tuning, and inference.",
+    "source": "realm_retrieval.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "A large corpus such as Wikipedia, used during pre-training, fine-tuning and inference."
+      }
+    ],
+    "topic": "retrieval-augmented pretraining"
+  },
+  {
+    "question_id": "REALM-Q04",
+    "question": "What accuracy improvement does REALM report over previous methods on three Open-QA benchmarks?",
+    "reference_answer": "REALM reports an absolute accuracy improvement of 4% to 16% over previous methods.",
+    "source": "realm_retrieval.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "We outperform all previous methods by a significant margin (4-16% absolute accuracy)."
+      }
+    ],
+    "topic": "retrieval-augmented pretraining"
+  },
+  {
+    "question_id": "SELF-RAG-Q01",
+    "question": "What limitation of standard RAG does SELF-RAG identify?",
+    "reference_answer": "Standard RAG may retrieve a fixed number of passages indiscriminately, even when retrieval is unnecessary or the passages are irrelevant, which can reduce versatility or produce unhelpful responses.",
+    "source": "self_rag.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "Indiscriminately retrieving and incorporating a fixed number of retrieved passages, regardless of whether retrieval is necessary, or passages are relevant, diminishes LM versatility or can lead to unhelpful response generation."
+      }
+    ],
+    "topic": "adaptive retrieval"
+  },
+  {
+    "question_id": "SELF-RAG-Q02",
+    "question": "What two capabilities are central to the SELF-RAG framework?",
+    "reference_answer": "SELF-RAG combines on-demand retrieval with self-reflection on retrieved passages and its own generated outputs.",
+    "source": "self_rag.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "Our framework trains a single arbitrary LM that adaptively retrieves passages on-demand, and generates and reflects on retrieved passages and its own generations."
+      }
+    ],
+    "topic": "adaptive retrieval"
+  },
+  {
+    "question_id": "SELF-RAG-Q03",
+    "question": "What are reflection tokens used for in SELF-RAG?",
+    "reference_answer": "Reflection tokens make the model controllable during inference and help it indicate retrieval needs and critique generation quality.",
+    "source": "self_rag.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "Generating reflection tokens makes the LM controllable during the inference phase ... Reflection tokens are categorized into retrieval and critique tokens to indicate the need for retrieval and its generation quality respectively."
+      }
+    ],
+    "topic": "adaptive retrieval"
+  },
+  {
+    "question_id": "SELF-RAG-Q04",
+    "question": "What improvements does the SELF-RAG abstract report for long-form generations?",
+    "reference_answer": "It reports gains in factuality and citation accuracy for long-form generations relative to the compared models.",
+    "source": "self_rag.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "It shows significant gains in improving factuality and citation accuracy for long-form generations relative to these models."
+      }
+    ],
+    "topic": "adaptive retrieval"
+  },
+  {
+    "question_id": "SBERT-Q01",
+    "question": "What network structures does Sentence-BERT use to create sentence embeddings?",
+    "reference_answer": "Sentence-BERT uses siamese and triplet network structures based on pretrained BERT.",
+    "source": "sentence_bert.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "A modification of the pretrained BERT network that use siamese and triplet network structures to derive semantically meaningful sentence embeddings."
+      }
+    ],
+    "topic": "sentence embeddings"
+  },
+  {
+    "question_id": "SBERT-Q02",
+    "question": "How are Sentence-BERT embeddings compared?",
+    "reference_answer": "They are compared using cosine similarity.",
+    "source": "sentence_bert.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "Sentence embeddings that can be compared using cosine-similarity."
+      }
+    ],
+    "topic": "sentence embeddings"
+  },
+  {
+    "question_id": "SBERT-Q03",
+    "question": "How much time does the abstract report for finding the most similar pair among 10,000 sentences using SBERT?",
+    "reference_answer": "The abstract reports approximately five seconds.",
+    "source": "sentence_bert.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "This reduces the effort for finding the most similar pair from 65 hours with BERT / RoBERTa to about 5 seconds with SBERT."
+      }
+    ],
+    "topic": "sentence embeddings"
+  },
+  {
+    "question_id": "SBERT-Q04",
+    "question": "What computational problem with standard BERT does Sentence-BERT aim to address?",
+    "reference_answer": "Standard BERT requires both sentences to be processed together for each pair, creating a very large number of inference computations for similarity search across many sentences.",
+    "source": "sentence_bert.pdf",
+    "relevant_pages": [
+      1
+    ],
+    "evidence_passages": [
+      {
+        "page": 1,
+        "text": "Finding the most similar pair in a collection of 10,000 sentences requires about 50 million inference computations (~65 hours) with BERT."
+      }
+    ],
+    "topic": "sentence embeddings"
+  }
+]
