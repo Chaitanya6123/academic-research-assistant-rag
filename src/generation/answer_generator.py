@@ -1,4 +1,3 @@
-
 """
 Answer generation module.
 
@@ -8,13 +7,55 @@ based on retrieved academic passages, with source citations.
 
 import os
 
+import openai
 from openai import OpenAI
+
+from src.generation.citations import analyze_citations
+from src.generation.prompts import SYSTEM_PROMPT, build_answer_prompt
+
+# Value shipped in .env.example; it is not a usable key.
+PLACEHOLDER_API_KEY = "your_api_key_here"
+
+NO_EVIDENCE_ANSWER = (
+    "I could not find relevant academic evidence "
+    "to answer this question."
+)
+
+
+class AnswerGenerationError(RuntimeError):
+    """Raised when the language model cannot return a usable answer."""
+
+
+def describe_api_error(error):
+    """Translate an OpenAI SDK error into an actionable message."""
+
+    # Order matters: the timeout class is a subclass of the connection class.
+    messages = (
+        (openai.AuthenticationError,
+         "The API key was rejected. Check OPENAI_API_KEY."),
+        (openai.PermissionDeniedError,
+         "This API key is not permitted to use the requested model."),
+        (openai.NotFoundError,
+         "The model or endpoint was not found. Check LLM_MODEL."),
+        (openai.RateLimitError,
+         "Rate limit or quota reached. Check billing, then retry."),
+        (openai.APITimeoutError,
+         "The request timed out. Please retry."),
+        (openai.APIConnectionError,
+         "Could not connect to the API. Check your network connection."),
+    )
+
+    for error_type, message in messages:
+        if isinstance(error, error_type):
+            return message
+
+    return f"The language model request failed ({type(error).__name__})."
 
 
 class AnswerGenerator:
     """Generate evidence-grounded answers using an OpenAI model."""
 
-    def __init__(self, model=None, client=None):
+    def __init__(self, model=None, client=None, timeout=60.0):
         """
         Initialize the answer generator.
 
@@ -24,12 +65,16 @@ class AnswerGenerator:
 
         self.model = model or os.getenv("LLM_MODEL", "gpt-4o-mini")
 
-        api_key = os.getenv("OPENAI_API_KEY")
+        api_key = (os.getenv("OPENAI_API_KEY") or "").strip()
 
         if client is not None:
             self.client = client
-        elif api_key:
-            self.client = OpenAI(api_key=api_key)
+        elif api_key and api_key != PLACEHOLDER_API_KEY:
+            self.client = OpenAI(
+                api_key=api_key,
+                timeout=timeout,
+                max_retries=2
+            )
         else:
             raise ValueError(
                 "OPENAI_API_KEY is not configured."
@@ -39,53 +84,37 @@ class AnswerGenerator:
     def _build_prompt(question, chunks):
         """Construct a prompt using the question and retrieved evidence."""
 
-        evidence_sections = []
+        return build_answer_prompt(question, chunks)
 
-        for index, chunk in enumerate(chunks, start=1):
-            source = chunk.get("source", "Unknown source")
-            pages = chunk.get("page_numbers", [])
-            text = chunk.get("text", "")
+    def _request_completion(self, messages):
+        """
+        Call the Chat Completions API.
 
-            page_reference = ", ".join(str(page) for page in pages)
-            if not page_reference:
-                page_reference = "Unknown page"
+        Temperature 0 is preferred for repeatable answers. Some newer
+        models reject that setting, so retry once without it.
+        """
 
-            evidence_sections.append(
-                f"[Source {index}: {source}, page(s) {page_reference}]\n"
-                f"{text}"
+        try:
+            return self.client.chat.completions.create(
+                model=self.model,
+                messages=messages,
+                temperature=0
             )
+        except openai.BadRequestError as error:
+            if "temperature" not in str(error).lower():
+                raise
 
-        evidence = "\n\n".join(evidence_sections)
-
-        return f"""
-Answer the research question using only the academic evidence
-provided below.
-
-Rules:
-1. Use only information supported by the supplied passages.
-2. Do not invent facts, sources, page numbers, or citations.
-3. Cite supporting claims using this format:
-   [filename, p. X]
-4. If multiple pages support a claim, include all relevant pages.
-5. If the evidence is insufficient, clearly say so.
-6. Do not use outside knowledge to fill gaps.
-7. Write a clear and direct answer.
-
-Research question:
-{question}
-
-Retrieved academic evidence:
-{evidence}
-
-Provide an evidence-grounded answer with citations.
-"""
+            return self.client.chat.completions.create(
+                model=self.model,
+                messages=messages
+            )
 
     def generate_answer(self, question, chunks):
         """
         Generate an answer from retrieved academic passages.
 
-        Returns a dictionary containing the question, answer,
-        model name, and source metadata.
+        Returns a dictionary containing the question, answer, model name,
+        retrieved source metadata, and verified citation details.
         """
 
         if not isinstance(question, str) or not question.strip():
@@ -94,16 +123,9 @@ Provide an evidence-grounded answer with citations.
         if not isinstance(chunks, list):
             raise ValueError("Chunks must be provided as a list.")
 
+        # With no evidence, answer locally and avoid a paid API call.
         if not chunks:
-            return {
-                "question": question,
-                "answer": (
-                    "I could not find relevant academic evidence "
-                    "to answer this question."
-                ),
-                "model": self.model,
-                "sources": []
-            }
+            return self._build_result(question, NO_EVIDENCE_ANSWER, [])
 
         if any(
             not isinstance(chunk, dict)
@@ -115,31 +137,32 @@ Provide an evidence-grounded answer with citations.
                 "Every chunk must be a dictionary containing non-empty text."
             )
 
-        prompt = self._build_prompt(question, chunks)
+        messages = [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": self._build_prompt(question, chunks)}
+        ]
 
-        response = self.client.chat.completions.create(
-            model=self.model,
-            messages=[
-                {
-                    "role": "system",
-                    "content": (
-                        "You are an academic research assistant. "
-                        "Provide accurate answers grounded only in "
-                        "the supplied academic evidence."
-                    )
-                },
-                {
-                    "role": "user",
-                    "content": prompt
-                }
-            ],
-            temperature=0
-        )
+        try:
+            response = self._request_completion(messages)
+        except openai.OpenAIError as error:
+            raise AnswerGenerationError(describe_api_error(error)) from error
 
-        answer = response.choices[0].message.content
+        choices = getattr(response, "choices", None)
+        answer = choices[0].message.content if choices else None
+
+        if not isinstance(answer, str) or not answer.strip():
+            raise AnswerGenerationError(
+                "The language model returned an empty answer."
+            )
+
+        return self._build_result(question, answer.strip(), chunks)
+
+    def _build_result(self, question, answer, chunks):
+        """Assemble the structured response, including citation checks."""
 
         sources = [
             {
+                "chunk_id": chunk.get("chunk_id"),
                 "source": chunk.get("source", "Unknown source"),
                 "page_numbers": chunk.get("page_numbers", [])
             }
@@ -150,5 +173,6 @@ Provide an evidence-grounded answer with citations.
             "question": question,
             "answer": answer,
             "model": self.model,
-            "sources": sources
+            "sources": sources,
+            **analyze_citations(answer, chunks)
         }
