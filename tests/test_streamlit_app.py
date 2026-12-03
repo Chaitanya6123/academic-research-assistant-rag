@@ -27,7 +27,9 @@ def papers(tmp_path, monkeypatch):
 def run_question(offline, text="Which baseline is robust?"):
     app = AppTest.from_file(APP, default_timeout=60).run()
     app.sidebar.selectbox[1].select("Keyword")
-    app.sidebar.toggle[0].set_value(offline)
+    app.sidebar.radio[1].set_value(
+        "Offline preview" if offline else "OpenAI"
+    )
     app.text_area[0].input(text)
     return app.button[0].click().run()
 

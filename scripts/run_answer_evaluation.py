@@ -29,6 +29,7 @@ from src.evaluation.answer_evaluation import (
 from src.evaluation.evidence_checker import EvidenceChecker
 from src.generation.answer_generator import AnswerGenerator
 from src.generation.offline_generator import OfflineExtractiveGenerator
+from src.generation.ollama_generator import OllamaGenerator
 from src.pipeline import (
     CHUNKING_STRATEGIES,
     RETRIEVAL_METHODS,
@@ -59,12 +60,17 @@ def parse_arguments(argv=None):
                         default=PROJECT_ROOT / "results/answer_evaluation")
     parser.add_argument("--offline", action="store_true",
                         help="Use the offline preview instead of the LLM.")
+    parser.add_argument("--ollama", action="store_true",
+                        help="Use a local Ollama model instead of OpenAI.")
     parser.add_argument("--allow-missing", action="store_true",
                         help="Run even if some referenced papers are absent.")
     parser.add_argument("--score-manual", type=Path,
                         help="Summarize human scores from a results CSV.")
 
     arguments = parser.parse_args(argv)
+
+    if arguments.offline and arguments.ollama:
+        parser.error("--offline and --ollama cannot be used together.")
 
     for name in ("top_k", "limit"):
         value = getattr(arguments, name)
@@ -165,10 +171,12 @@ def main(argv=None):
             print(f"Cannot run {unavailable}: {pipeline.semantic_error}")
             return 1
 
-        generator = (
-            OfflineExtractiveGenerator() if arguments.offline
-            else AnswerGenerator(model=settings.llm_model)
-        )
+        if arguments.offline:
+            generator = OfflineExtractiveGenerator()
+        elif arguments.ollama:
+            generator = OllamaGenerator()
+        else:
+            generator = AnswerGenerator(model=settings.llm_model)
 
     except (OSError, ValueError, PipelineError) as error:
         print(f"Error: {error}")
@@ -189,6 +197,11 @@ def main(argv=None):
 
     metadata = {
         "offline": arguments.offline,
+        "generator": (
+            "offline" if arguments.offline
+            else "ollama" if arguments.ollama
+            else "openai"
+        ),
         "model": generator.model,
         "embedding_model": settings.embedding_model,
         "chunking": arguments.chunking,
