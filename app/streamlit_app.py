@@ -34,6 +34,7 @@ from src.generation.answer_generator import (  # noqa: E402
 from src.generation.offline_generator import (  # noqa: E402
     OfflineExtractiveGenerator,
 )
+from src.generation.ollama_generator import OllamaGenerator  # noqa: E402
 from src.generation.prompts import format_page_numbers  # noqa: E402
 from src.pipeline import PipelineError, RAGPipeline  # noqa: E402
 
@@ -112,10 +113,11 @@ def render_sidebar(settings):
 
     st.sidebar.header("3. Answer Settings")
 
-    offline = st.sidebar.toggle(
-        "Offline preview (no API key)",
-        help="Quotes retrieved sentences instead of calling the language "
-             "model. For testing the interface only.",
+    generator_choice = st.sidebar.radio(
+        "Answer Generator",
+        ["OpenAI", "Ollama (local)", "Offline preview"],
+        help="Choose between the OpenAI API, a local Ollama model, "
+             "or an extractive preview that does not use an LLM.",
     )
 
     threshold = st.sidebar.slider(
@@ -133,7 +135,8 @@ def render_sidebar(settings):
         "chunking": CHUNKING_LABELS[chunking],
         "method": method.lower(),
         "top_k": top_k,
-        "offline": offline,
+        "generator": generator_choice,
+        "offline": generator_choice == "Offline preview",
         "threshold": threshold,
     }
 
@@ -147,14 +150,19 @@ def answer_question(question, options, settings):
 
     try:
         # Check the API key first so users are not left waiting on indexing.
-        generator = (
-            OfflineExtractiveGenerator() if options["offline"]
-            else AnswerGenerator(model=settings.llm_model)
-        )
+        if options["generator"] == "Offline preview":
+            generator = OfflineExtractiveGenerator()
+
+        elif options["generator"] == "Ollama (local)":
+            generator = OllamaGenerator()
+
+        else:
+            generator = AnswerGenerator(model=settings.llm_model)
+
     except ValueError:
         st.error(
             "OPENAI_API_KEY is not configured. Add it to your .env file, "
-            "or turn on Offline preview in the sidebar."
+            "or select Ollama (local) or Offline preview."
         )
         return None
 
